@@ -167,3 +167,13 @@
 ;; (setq lsp-log-io t) ; Activalo cada vez que quieras añadir un lsp personalizado para ver los errores
 
 ;; El registro no esta ocurriendo despues del lsp-mode voy a probar a crear una función y usarlo desde aquí
+;;
+;; Config hl-todo, es la config por defecto pero así ves todos los valores (lo puedo ver por describe var pero no me acuerdo del nombre de la variable ajajaj.)
+(setq hl-todo-keyword-faces
+      '(("HOLD" . "#d0bf8f") ("TODO" . "#cc9393") ("NEXT" . "#dca3a3")
+        ("THEM" . "#dc8cc3") ("PROG" . "#7cb8bb") ("OKAY" . "#7cb8bb")
+        ("DONT" . "#5f7f5f") ("FAIL" . "#8c5353") ("DONE" . "#afd8af")
+        ("NOTE" . "#d0bf8f") ("MAYBE" . "#d0bf8f") ("KLUDGE" . "#d0bf8f")
+        ("HACK" . "#d0bf8f") ("TEMP" . "#d0bf8f") ("FIXME" . "#cc9393")
+        ("XXXX*" . "#cc9393"))
+)
