@@ -161,7 +161,7 @@
     :new-connection (lsp-stdio-connection lsp-clients-angular-language-server-command)
     :major-modes '(ng2-html-mode ng2-ts-mode)
     :activation-fn (lsp-activate-on "typescript" "html")
-    :priority 10
+    :priority -2
     :server-id 'angular-ls)))
 
 ;; (setq lsp-log-io t) ; Activalo cada vez que quieras añadir un lsp personalizado para ver los errores
