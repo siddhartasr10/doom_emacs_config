@@ -104,7 +104,7 @@
 (after! projectile (setq projectile-project-root-files-bottom-up (remove ".git"
           projectile-project-root-files-bottom-up)))
 
-(doom/set-frame-opacity 92)
+;; (doom/set-frame-opacity 92)
 
 (add-hook 'java-mode-hook
           (lambda() (setq c-basic-offset 4)))
@@ -140,7 +140,7 @@
 ; Esto solo sirve si se ejecuta emacs cada vez (add-to-list 'default-frame-alist '(width . 160))  ; Width set to 80 characters (add-to-list 'default-frame-alist '(height . 45)) ; Height set to 24 lines
 ; Config para cliente de emacs, establece el tamaño del frame y la opacidad cada vez que se abre
 ; emacsclient -c -e "(progn (select-frame-set-input-focus (selected-frame)) (doom/set-frame-opacity 92) (set-frame-size (selected-frame) 150 41))"
-
+;; (doom/set-frame-opacity 92) No funciona (ni creo que vaya a funcionar nunca) porque es una función interactiva.
 ; Hacer que esta configuración funcione me ha costado sangre sudor y lágrimas :) (solo 3 horitas jiji)
 (setq lsp-clients-angular-language-server-command
   '("node" "/usr/lib/node_modules/@angular/language-server"
@@ -177,3 +177,33 @@
         ("HACK" . "#d0bf8f") ("TEMP" . "#d0bf8f") ("FIXME" . "#cc9393")
         ("XXXX*" . "#cc9393"))
 )
+
+;; Intento epico de poder añadir otra vez la transparencia al arrancar, que ya doom/set-opacity no sirve ni en el comando de arranque.
+
+;; (set-frame-parameter (selected-frame) 'alpha '(100 90))
+;; (add-to-list 'default-frame-alist '(alpha-background . 90))
+
+;; (setq default-frame-alist
+;;       (append default-frame-alist
+;;               '((alpha-background . 85))))
+;;
+
+;; (add-hook 'after-make-frame-functions
+;;           (lambda (frame)
+;;             (set-frame-parameter frame 'alpha-background 85)))
+;; (add-hook 'doom-after-init-hook
+;;   (lambda ()
+;;     (set-frame-parameter nil 'alpha-background 85)))
+
+;; (add-to-list 'default-frame-alist '(alpha-background . 85))
+
+; Fuentes chetadas.
+; https://www.reddit.com/r/emacs/comments/mw0fic/crazy_transparency_with_fresh_doomemacs/?tl=es-419
+; https://www.reddit.com/r/emacs/comments/hz0irz/default_transparency_in_emacs/
+
+(defun frame-opacity (frame) 
+    (set-frame-parameter frame 'alpha-background 90)) 
+
+(frame-opacity nil) 
+
+(add-to-list 'after-make-frame-functions 'frame-opacity)
