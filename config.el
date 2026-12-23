@@ -145,7 +145,7 @@
 (setq lsp-clients-angular-language-server-command
   '("node" "/usr/lib/node_modules/@angular/language-server"
     "--ngProbeLocations" "/usr/lib/node_modules"
-    "--tsProbeLocations" "/usr/lib/node_modules"
+    "--tsProbeLocations" "/usr/lib/node_modules/@angular/cli/node_modules/typescript/lib/"
     "--stdio"))
 
 ; Requiere angular-ls, si no lo tienes instálalo con npm install -g @angular/language-service@next typescript  @angular/language-server
